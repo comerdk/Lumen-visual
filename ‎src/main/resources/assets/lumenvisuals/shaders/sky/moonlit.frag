@@ -20,6 +20,7 @@ uniform vec3  uCamForward;
 uniform sampler2D uDepth;
 uniform float uHasDepth;
 uniform vec3 uTint;
+uniform float uFlatColor;
 
 out vec4 fragColor;
 
@@ -200,6 +201,11 @@ vec3 aces(vec3 x) {
 
 void main() {
     if (!isSkyPixel()) discard;
+
+    if (uFlatColor > 0.5) {
+        fragColor = vec4(uTint, 1.0);
+        return;
+    }
 
     vec3 dir = normalize(calcRayDir());
     float time = uTime * max(uSpeed, 0.05);
