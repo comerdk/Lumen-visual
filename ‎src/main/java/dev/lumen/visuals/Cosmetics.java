@@ -26,7 +26,9 @@ public final class Cosmetics {
         double py = MathHelper.lerp(td, p.lastRenderY, p.getY());
         double pz = MathHelper.lerp(td, p.lastRenderZ, p.getZ());
         float h = p.getHeight();
-        int rgb = cfg.cosRgb & 0xFFFFFF;
+        int haloRgb = cfg.cosHaloRgb & 0xFFFFFF;
+        int auraRgb = cfg.cosAuraRgb & 0xFFFFFF;
+        int trailRgb = cfg.cosTrailRgb & 0xFFFFFF;
         float size = cfg.cosSize / 100f;
         double t = (System.currentTimeMillis() % 3_600_000L) / 1000.0 * (cfg.cosSpeed / 100.0);
 
@@ -37,7 +39,7 @@ public final class Cosmetics {
                 if (dx * dx + dy * dy + dz * dz > 0.0004) {
                     for (int i = 0; i < 2; i++) {
                         FxParticles.spawnTrail(px + (R.nextDouble() - 0.5) * 0.4, py + 0.1 + R.nextDouble() * h * 0.9,
-                                pz + (R.nextDouble() - 0.5) * 0.4, rgb, 0.07f * size);
+                                pz + (R.nextDouble() - 0.5) * 0.4, trailRgb, 0.07f * size);
                     }
                 }
             }
@@ -65,8 +67,8 @@ public final class Cosmetics {
                 boolean ok = VisualsRenderer.project(px + Math.cos(a) * rad, cy, pz + Math.sin(a) * rad, sw, sh);
                 float x = VisualsRenderer.SCR[0], y = VisualsRenderer.SCR[1];
                 if (ok && prev) {
-                    Draw2D.line(m, lx, ly, x, y, 3.2f, (0x2A << 24) | rgb);
-                    Draw2D.line(m, lx, ly, x, y, 1.1f, 0xF0000000 | rgb);
+                    Draw2D.line(m, lx, ly, x, y, 3.2f, (0x2A << 24) | haloRgb);
+                    Draw2D.line(m, lx, ly, x, y, 1.1f, 0xF0000000 | haloRgb);
                 }
                 lx = x;
                 ly = y;
@@ -88,7 +90,7 @@ public final class Cosmetics {
                 if (depth < 0.4f) continue;
                 float rp = MathHelper.clamp(focal * 0.16f * size / depth, 2f, 26f);
                 float tw = 0.65f + 0.35f * (float) Math.sin(t * 4.0 + i * 2.1);
-                Draw2D.sprite(m, VisualsRenderer.SCR[0], VisualsRenderer.SCR[1], rp, (float) (t * 0.8 + i), (Math.min(255, (int) (230 * tw)) << 24) | rgb);
+                Draw2D.sprite(m, VisualsRenderer.SCR[0], VisualsRenderer.SCR[1], rp, (float) (t * 0.8 + i), (Math.min(255, (int) (230 * tw)) << 24) | auraRgb);
             }
             Draw2D.endTex();
         }

@@ -150,11 +150,15 @@ public final class LumenConfig {
     public int cosSize = 100;             // 50..200 %
     public int cosSpeed = 100;            // 20..300 %
     public boolean cosFollowTheme = true;
+    // Независимые цвета косметики; cosColor оставлен для совместимости со старыми конфигами.
     public String cosColor = "FFD6F5";
+    public String cosHaloColor = "FFD6F5";
+    public String cosAuraColor = "B388FF";
+    public String cosTrailColor = "5E8BFF";
 
     public transient int playerArgb, hostileArgb, passiveArgb, tespArgb, thudArgb, fogRgb, tintRgb;
     public transient int particleRgb, plasmaRgb;
-    public transient int themeRgb, themeLight, themeDark, cosRgb, hudRgb;
+    public transient int themeRgb, themeLight, themeDark, cosRgb, cosHaloRgb, cosAuraRgb, cosTrailRgb, hudRgb;
 
     public static int parseHex(String s) {
         try {
@@ -301,6 +305,9 @@ public final class LumenConfig {
         cosSize = Math.max(50, Math.min(200, cosSize));
         cosSpeed = Math.max(20, Math.min(300, cosSpeed));
         cosRgb = cosFollowTheme ? themeLight : (parse(cosColor, 0xFFD6F5) & 0xFFFFFF);
+        cosHaloRgb = cosFollowTheme ? themeLight : (parse(cosHaloColor, 0xFFD6F5) & 0xFFFFFF);
+        cosAuraRgb = cosFollowTheme ? themeLight : (parse(cosAuraColor, 0xB388FF) & 0xFFFFFF);
+        cosTrailRgb = cosFollowTheme ? themeLight : (parse(cosTrailColor, 0x5E8BFF) & 0xFFFFFF);
         if (followTheme) {
             tespArgb = 0xFF000000 | themeRgb;
             thudArgb = 0xFF000000 | themeRgb;

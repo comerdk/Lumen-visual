@@ -30,7 +30,7 @@ public class LumenScreen extends Screen {
     private static final String[] TABS = {"Combat", "Render", "Player", "Misc"};
     private static final int TAB_W = 130, TAB_GAP = 6;
     private static final String[] SWATCHES = {"B388FF", "FF6EC7", "5E8BFF", "44D7F5", "5DE6B0", "A6E34F", "FFD24D",
-            "FF9A4D", "FF5A5A", "FFFFFF", "8E5BFF", "C77DFF", "00E5FF", "FF2E93"};
+            "FF9A4D", "FF5A5A", "FFFFFF", "8E5BFF", "C77DFF", "00E5FF", "FF2E93", "000000"};
     private static final String[] ESP_COLORS = {"39FF6B", "FF3B4D", "55D6FF", "B388FF", "FF6EC7", "FFD24D", "FF9A4D",
             "5DE6B0", "FFFFFF", "00E5FF", "A6E34F", "FF2E93", "5E8BFF", "C77DFF", "000000"};
     private static int tab = 0;
@@ -282,8 +282,7 @@ public class LumenScreen extends Screen {
         mod("Cosmetics Style", 2)
                 .add(new Sld("Размер", 50, 200, 10, () -> c.cosSize, v -> c.cosSize = v, v -> v + "%"))
                 .add(new Sld("Скорость", 20, 300, 10, () -> c.cosSpeed, v -> c.cosSpeed = v, v -> v + "%"))
-                .add(new Tog("Цвет темы", () -> c.cosFollowTheme, v -> c.cosFollowTheme = v))
-                .add(new Swatches(SWATCHES, hx -> { c.cosColor = hx; c.cosFollowTheme = false; }, () -> c.cosRgb));
+                .add(new Tog("Цвет темы", () -> c.cosFollowTheme, v -> c.cosFollowTheme = v));
     }
 
     // ---------- Misc ----------
@@ -300,6 +299,14 @@ public class LumenScreen extends Screen {
                 .add(new Sld("Прозрачность панели", 20, 95, 5, () -> c.glassOpacity, v -> c.glassOpacity = v, v -> v + "%"))
                 .add(new Tog("Жидкие блики", () -> c.guiAnim, v -> c.guiAnim = v))
                 .add(new Tog("Тема для Target/HUD", () -> c.followTheme, v -> c.followTheme = v));
+
+        mod("Cosmetic Colors", 1)
+                .add(new Hdr("Halo"))
+                .add(new Swatches(ESP_COLORS, hx -> { c.cosHaloColor = hx; c.cosFollowTheme = false; c.recolor(); }, () -> c.cosHaloRgb))
+                .add(new Hdr("Star Trail"))
+                .add(new Swatches(ESP_COLORS, hx -> { c.cosTrailColor = hx; c.cosFollowTheme = false; c.recolor(); }, () -> c.cosTrailRgb))
+                .add(new Hdr("Партиклы вокруг игрока"))
+                .add(new Swatches(ESP_COLORS, hx -> { c.cosAuraColor = hx; c.cosFollowTheme = false; c.recolor(); }, () -> c.cosAuraRgb));
 
         mod("HUD", 1, () -> c.customHud, v -> c.customHud = v)
                 .add(new Swatches(ESP_COLORS, hx -> { c.hudColor = hx; c.recolor(); }, () -> c.hudRgb))
