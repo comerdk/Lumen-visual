@@ -63,6 +63,9 @@ public final class LumenConfig {
     public String tespColor = "B388FF";
     public String particleColor = "FFFFFF"; // цвет снега, звёзд и дыма
     public String plasmaColor = "B388FF";   // основной оттенок Sky Shader
+    public String plasmaColor2 = "FF6EC7";  // второй оттенок режима color
+    public String plasmaColor3 = "55D6FF";  // третий оттенок режима color
+    public String plasmaColor4 = "5DE6B0";  // четвёртый оттенок режима color
     public int crystalCount = 6;          // 3..12 кристаллов вокруг цели
     public int crystalSize = 100;         // 40..200 % размера
     public int crystalSpeed = 100;        // 20..300 % скорости вращения
@@ -157,7 +160,7 @@ public final class LumenConfig {
     public String cosTrailColor = "5E8BFF";
 
     public transient int playerArgb, hostileArgb, passiveArgb, tespArgb, thudArgb, fogRgb, tintRgb;
-    public transient int particleRgb, plasmaRgb;
+    public transient int particleRgb, plasmaRgb, plasmaRgb2, plasmaRgb3, plasmaRgb4;
     public transient int themeRgb, themeLight, themeDark, cosRgb, cosHaloRgb, cosAuraRgb, cosTrailRgb, hudRgb;
 
     public static int parseHex(String s) {
@@ -265,6 +268,9 @@ public final class LumenConfig {
         tespArgb = parse(tespColor, 0xB388FF);
         particleRgb = parse(particleColor, 0xFFFFFF) & 0xFFFFFF;
         plasmaRgb = parse(plasmaColor, 0xB388FF) & 0xFFFFFF;
+        plasmaRgb2 = parse(plasmaColor2, 0xFF6EC7) & 0xFFFFFF;
+        plasmaRgb3 = parse(plasmaColor3, 0x55D6FF) & 0xFFFFFF;
+        plasmaRgb4 = parse(plasmaColor4, 0x5DE6B0) & 0xFFFFFF;
         thudArgb = parse(thudColor, 0xB388FF);
         fogRgb = parse(fogColor, 0x3B1580) & 0xFFFFFF;
         tintRgb = parse(tintColor, 0x7A3FE0) & 0xFFFFFF;

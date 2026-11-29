@@ -220,11 +220,20 @@ public class LumenScreen extends Screen {
                 .add(new Swatches(ESP_COLORS, hx -> { c.particleColor = hx; c.recolor(); }, () -> c.particleRgb));
 
         mod("Sky Plasma", 1)
-                .add(new Cyc("Вариант", new String[]{"off", "aurora", "nebula", "solar", "toxic", "moonlit"}, () -> c.plasma, v -> c.plasma = v))
+                .add(new Cyc("Вариант", new String[]{"off", "aurora", "nebula", "solar", "toxic", "moonlit", "color"}, () -> c.plasma, v -> c.plasma = v))
                 .add(new Sld("Яркость", 0, 100, 5, () -> c.plasmaIntensity, v -> c.plasmaIntensity = v, v -> v + "%"))
                 .add(new Sld("Скорость", 20, 300, 10, () -> c.plasmaSpeed, v -> c.plasmaSpeed = v, v -> v + "%"))
                 .add(new Hdr("Цвет Sky Shader"))
-                .add(new Swatches(ESP_COLORS, hx -> { c.plasmaColor = hx; c.recolor(); }, () -> c.plasmaRgb));
+                .add(new Swatches(ESP_COLORS, hx -> { c.plasmaColor = hx; c.recolor(); }, () -> c.plasmaRgb))
+                .add(new Hdr("Цветовой режим — смена каждые 10 секунд"))
+                .add(new Hdr("Цвет 1"))
+                .add(new Swatches(ESP_COLORS, hx -> { c.plasmaColor = hx; c.recolor(); }, () -> c.plasmaRgb))
+                .add(new Hdr("Цвет 2"))
+                .add(new Swatches(ESP_COLORS, hx -> { c.plasmaColor2 = hx; c.recolor(); }, () -> c.plasmaRgb2))
+                .add(new Hdr("Цвет 3"))
+                .add(new Swatches(ESP_COLORS, hx -> { c.plasmaColor3 = hx; c.recolor(); }, () -> c.plasmaRgb3))
+                .add(new Hdr("Цвет 4"))
+                .add(new Swatches(ESP_COLORS, hx -> { c.plasmaColor4 = hx; c.recolor(); }, () -> c.plasmaRgb4));
 
         // колонка 3
         mod("View Model", 2, () -> c.vm, v -> c.vm = v)

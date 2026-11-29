@@ -66,23 +66,34 @@ public final class WorldEffects {
     }
 
     public static boolean plasmaActive(LumenConfig c) {
-        // moonlit рисуется своим GL-шейдером, ванильный tint не нужен
-        if ("moonlit".equals(c.plasma)) return false;
+        // moonlit и color рисуются своим GL-шейдером, ванильный tint не нужен
+        if ("moonlit".equals(c.plasma) || "color".equals(c.plasma)) return false;
         return !"off".equals(c.plasma) && c.plasmaIntensity > 0;
     }
 
     /** Color used by ClientWorld.getSkyColor: real sky dome tint, not a 2D screen effect. */
     public static int plasmaSkyRgb(LumenConfig c) {
+        if ("color".equals(c.plasma)) {
+            // Один переход занимает ровно 10 секунд: цвет плавно перетекает в следующий.
+            int[] colors = {c.plasmaRgb, c.plasmaRgb2, c.plasmaRgb3, c.plasmaRgb4};
+            long cycle = Math.floorMod(System.currentTimeMillis(), 40_000L);
+            int index = (int) (cycle / 10_000L);
+            float phase = (cycle % 10_000L) / 10_000f;
+            // Smoothstep, чтобы переход не начинался и не заканчивался рывком.
+            phase = phase * phase * (3.0f - 2.0f * phase);
+            return Gfx.mixRgb(colors[index], colors[(index + 1) % colors.length], phase);
+        }
         double t = (System.currentTimeMillis() % 3_600_000L) / 1000.0 * (c.plasmaSpeed / 100.0);
         float phase = 0.5f + 0.5f * (float) Math.sin(t * 0.22);
         int a = plasmaRgb(c.plasma, phase);
         int b = plasmaRgb(c.plasma, 1f - phase);
-        int animated = Gfx.mixRgb(a, b, 0.35f + 0.25f * (float) Math.sin(t * 0.13));
-        return Gfx.mixRgb(animated, c.plasmaRgb, 0.78f);
+        float mix = 0.35f + 0.25f * (float) Math.sin(t * 0.13);
+        return Gfx.mixRgb(a, b, mix);
     }
 
     /** Итоговый цвет тумана/фона: заданный цвет с учётом насыщенности и «дыхания» плазмы. */
     public static int fogRgb(LumenConfig c) {
+        if ("color".equals(c.plasma)) return plasmaSkyRgb(c);
         float sat = c.worldSat / 100f;
         int base = Gfx.saturate(c.fogRgb, sat);
         if (plasmaActive(c)) {
